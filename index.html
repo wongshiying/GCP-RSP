@@ -1,224 +1,968 @@
+
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RSP Portfolio Planner</title>
-<style>
-:root{--bg:#f4f6f7;--card:#fff;--ink:#16252b;--mute:#5d6d73;--line:#dde4e7;--accent:#0f4c5c;--accent-soft:#e3eef0;--ok:#1f7a4d;--ok-bg:#e4f4ea;--warn:#a15c00;--warn-bg:#fdf0dc;--bad:#a8322d;--bad-bg:#fbe7e5}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,sans-serif;line-height:1.55}
-.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 56px}
-header{background:var(--accent);color:#fff;border-radius:16px;padding:28px 28px 24px;margin-bottom:20px}
-header h1{margin:0 0 4px;font-size:28px;letter-spacing:.2px}
-header p{margin:0;opacity:.88}
-header .tag{display:inline-block;margin-top:12px;background:rgba(255,255,255,.14);border-radius:999px;padding:3px 12px;font-size:13px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 1px 3px rgba(22,37,43,.06)}
-h2{font-size:18px;margin:28px 0 12px}
-.grid{display:grid;gap:14px}
-.g4{grid-template-columns:repeat(4,1fr)}
-.g3{grid-template-columns:repeat(3,1fr)}
-.kpi .l{font-size:13px;color:var(--mute)}
-.kpi .v{font-size:24px;font-weight:700;margin-top:2px}
-.kpi .s{font-size:12px;color:var(--mute)}
-.badge{display:inline-block;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:600;margin-top:6px}
-.b-ok{background:var(--ok-bg);color:var(--ok)}.b-warn{background:var(--warn-bg);color:var(--warn)}.b-bad{background:var(--bad-bg);color:var(--bad)}
-.bar{position:relative;height:10px;background:var(--line);border-radius:6px;margin:12px 0 4px}
-.bar .zone{position:absolute;top:0;bottom:0;left:50%;width:10%;background:#a9cfb9;border-radius:2px}
-.bar .dot{position:absolute;top:-4px;width:6px;height:18px;border-radius:3px;background:var(--accent);transform:translateX(-3px)}
-.presets{display:flex;gap:10px;flex-wrap:wrap}
-button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--accent);background:#fff;color:var(--accent);padding:9px 16px;font-weight:600}
-button:hover{background:var(--accent-soft)}
-button.on{background:var(--accent);color:#fff}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7fb3bf;outline-offset:2px}
-.fund h3{margin:0 0 2px;font-size:16px}
-.role{display:inline-block;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:600;border-radius:6px;padding:1px 8px;margin-bottom:12px}
-label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
-input,select{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
-.row{display:flex;justify-content:space-between;font-size:14px;padding:5px 0;border-top:1px dashed var(--line)}
-.row:first-of-type{margin-top:10px}
-.row b{font-weight:600}
-.msg{font-size:12.5px;color:var(--warn);min-height:18px;margin-top:4px}
-.note{font-size:12.5px;color:var(--mute);margin-top:8px}
-.tbl{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
-th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}
-th:first-child,td:first-child{text-align:left}
-th{font-size:12.5px;color:var(--mute);font-weight:600}
-tfoot td{font-weight:700;border-bottom:none}
-.empty{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 14px;margin-top:14px;font-weight:600;display:none}
-.callout{background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:13.5px;margin-top:12px}
-.final{border-left:4px solid var(--accent)}
-.final ul{margin:6px 0 0;padding-left:20px}
-@media(max-width:820px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}header h1{font-size:23px}}
-@media(max-width:420px){.g4{grid-template-columns:1fr}}
-</style>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Portfolio Planner</title>
+
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<div class="wrap">
 
-<header>
-  <h1>RSP Portfolio Planner</h1>
-  <p>5-Year Monthly Investment Planning</p>
-  <span class="tag">RM300 / month · 60 months</span>
-</header>
+<div class="container">
 
-<h2 style="margin-top:0">Portfolio Overview</h2>
-<div class="grid g4">
-  <div class="card kpi"><div class="l">Monthly RSP</div><div class="v" id="kMonthly">-</div><div class="s">每月总投入</div></div>
-  <div class="card kpi"><div class="l">5-Year Principal</div><div class="v" id="kPrincipal">-</div><div class="s" id="kPrincipalS">-</div></div>
-  <div class="card kpi"><div class="l">Total Sales Charges + SST</div><div class="v" id="kCost">-</div><div class="s" id="kCostS">-</div></div>
-  <div class="card kpi"><div class="l">Estimated Equity Exposure</div><div class="v" id="kEq">-</div>
-    <div class="bar"><div class="zone"></div><div class="dot" id="eqDot"></div></div>
-    <div class="s">Target: 50% – 60%</div>
-    <span class="badge" id="eqBadge">-</span>
+  <!-- HEADER -->
+  <header class="app-header" id="app-header">
+    <h1>Portfolio Planner</h1>
+    <p>Advisor Investment Illustration Tool</p>
+    <span class="tag">Historical Reference Only</span>
+  </header>
+
+  <div
+    class="alert hidden"
+    id="db-error"
+    role="alert"
+  >
+    Unable to load fund database. Please check the database source or internet connection.
   </div>
+
+
+  <!-- 1. CLIENT PROFILE -->
+  <section class="step" id="sec-client">
+
+    <h2>Client Profile</h2>
+
+    <div class="card">
+
+      <div class="grid g2">
+
+        <div>
+          <label class="field" for="client-age">
+            Age
+          </label>
+
+          <div class="unit">
+            <input
+              type="number"
+              id="client-age"
+              min="0"
+              max="120"
+              inputmode="numeric"
+            >
+
+            <span>years old</span>
+          </div>
+        </div>
+
+        <div>
+
+          <span class="field-label">
+            Investment Horizon
+          </span>
+
+          <div class="chips" id="horizon-group">
+
+            <label class="chip">
+              <input
+                type="radio"
+                name="horizon"
+                id="hz-5"
+                value="5"
+                checked
+              >
+              <span>5 years</span>
+            </label>
+
+            <label class="chip">
+              <input
+                type="radio"
+                name="horizon"
+                id="hz-10"
+                value="10"
+              >
+              <span>10 years</span>
+            </label>
+
+            <label class="chip">
+              <input
+                type="radio"
+                name="horizon"
+                id="hz-15"
+                value="15"
+              >
+              <span>15 years</span>
+            </label>
+
+            <label class="chip">
+              <input
+                type="radio"
+                name="horizon"
+                id="hz-custom"
+                value="custom"
+              >
+              <span>Custom</span>
+            </label>
+
+          </div>
+
+          <div
+            class="custom-horizon unit"
+            id="custom-horizon-box"
+          >
+            <input
+              type="number"
+              id="horizon-custom-years"
+              min="1"
+              max="60"
+              aria-label="Custom years"
+            >
+
+            <span>years</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div style="margin-top:16px">
+
+        <span class="field-label">
+          Investment Objective (optional)
+        </span>
+
+        <div class="chips" id="objective-group">
+
+          <label class="chip">
+            <input
+              type="radio"
+              name="objective"
+              value="wealth-growth"
+            >
+            <span>Wealth Growth</span>
+          </label>
+
+          <label class="chip">
+            <input
+              type="radio"
+              name="objective"
+              value="retirement"
+            >
+            <span>Retirement Planning</span>
+          </label>
+
+          <label class="chip">
+            <input
+              type="radio"
+              name="objective"
+              value="accumulation"
+            >
+            <span>Wealth Accumulation</span>
+          </label>
+
+          <label class="chip">
+            <input
+              type="radio"
+              name="objective"
+              value="education"
+            >
+            <span>Education Planning</span>
+          </label>
+
+          <label class="chip">
+            <input
+              type="radio"
+              name="objective"
+              value="other"
+            >
+            <span>Other</span>
+          </label>
+
+        </div>
+
+        <p class="hint">
+          Label for this illustration only. It does not select funds or set any target.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- 2. PORTFOLIO CONSTRAINT -->
+  <section class="step" id="sec-constraint">
+
+    <h2>Portfolio Constraint</h2>
+
+    <div class="card">
+
+      <span class="field-label">
+        Portfolio Equity Target (set by Advisor)
+      </span>
+
+      <div class="grid g2" style="max-width:420px">
+
+        <div>
+          <label class="field" for="eq-min">
+            Minimum
+          </label>
+
+          <div class="unit">
+            <input
+              type="number"
+              id="eq-min"
+              min="0"
+              max="100"
+              value="50"
+            >
+
+            <span>%</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="field" for="eq-max">
+            Maximum
+          </label>
+
+          <div class="unit">
+            <input
+              type="number"
+              id="eq-max"
+              min="0"
+              max="100"
+              value="60"
+            >
+
+            <span>%</span>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="hint">
+        The range is not generated from age or objective.
+        The Portfolio Summary compares it with the selected funds.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- 3. INVESTMENT METHOD -->
+  <section class="step" id="sec-method">
+
+    <h2>Investment Method</h2>
+
+    <div class="method" id="method-group">
+
+      <label>
+        <input
+          type="radio"
+          name="method"
+          id="method-rsp"
+          value="rsp"
+          checked
+        >
+
+        <span class="box">
+          <b>Regular Savings Plan</b>
+          <small>Fixed monthly investment</small>
+        </span>
+      </label>
+
+      <label>
+        <input
+          type="radio"
+          name="method"
+          id="method-lump"
+          value="lump"
+        >
+
+        <span class="box">
+          <b>Lump Sum</b>
+          <small>One-time initial investment</small>
+        </span>
+      </label>
+
+    </div>
+
+    <p class="hint">
+      Enter the amount for each selected fund in Fund Selection below.
+    </p>
+
+  </section>
+
+
+  <!-- 4. FUND SELECTION -->
+  <section class="step" id="sec-funds">
+
+    <h2>Select Funds</h2>
+
+    <div
+      class="fund-selection-grid"
+      id="fund-selection-grid"
+    >
+
+      <!-- FUND 1 -->
+      <article class="fund-card" data-slot="0">
+
+        <div class="fund-slot-title">Fund 1</div>
+
+        <label class="field" for="fund-select-0">
+          Select Fund
+        </label>
+
+        <select class="fund-select" id="fund-select-0">
+          <option value="">Select a Fund</option>
+        </select>
+
+        <div class="fund-details hidden" id="fund-details-0">
+
+          <div class="fc-name"></div>
+
+          <div class="fc-house"></div>
+
+          <div class="kv">
+            <span>Equity Reference</span>
+            <b class="fc-equity">—</b>
+          </div>
+
+          <div class="kv">
+            <span>5Y Annualized Return</span>
+            <b class="fc-5y">—</b>
+          </div>
+
+          <div class="kv">
+            <span>Min. Initial Investment</span>
+            <b class="fc-min-initial">—</b>
+          </div>
+
+          <div class="kv">
+            <span>Min. RSP Investment</span>
+            <b class="fc-min-rsp">—</b>
+          </div>
+
+          <div>
+            <label
+              class="field fc-amount-label"
+              for="fund-amount-0"
+            >
+              Monthly RSP
+            </label>
+
+            <div class="unit">
+              <span>RM</span>
+
+              <input
+                type="number"
+                class="fc-amount"
+                id="fund-amount-0"
+                min="0"
+                step="0.01"
+                value="0"
+              >
+            </div>
+          </div>
+
+          <a
+            class="fc-factsheet"
+            id="fund-factsheet-0"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-disabled="true"
+          >
+            View Official Fund Page
+          </a>
+
+        </div>
+
+      </article>
+
+
+      <!-- FUND 2 -->
+      <article class="fund-card" data-slot="1">
+
+        <div class="fund-slot-title">Fund 2</div>
+
+        <label class="field" for="fund-select-1">
+          Select Fund
+        </label>
+
+        <select class="fund-select" id="fund-select-1">
+          <option value="">Select a Fund</option>
+        </select>
+
+        <div class="fund-details hidden" id="fund-details-1">
+
+          <div class="fc-name"></div>
+
+          <div class="fc-house"></div>
+
+          <div class="kv">
+            <span>Equity Reference</span>
+            <b class="fc-equity">—</b>
+          </div>
+
+          <div class="kv">
+            <span>5Y Annualized Return</span>
+            <b class="fc-5y">—</b>
+          </div>
+
+          <div class="kv">
+            <span>Min. Initial Investment</span>
+            <b class="fc-min-initial">—</b>
+          </div>
+
+          <div class="kv">
+            <span>Min. RSP Investment</span>
+            <b class="fc-min-rsp">—</b>
+          </div>
+
+          <div>
+            <label
+              class="field fc-amount-label"
+              for="fund-amount-1"
+            >
+              Monthly RSP
+            </label>
+
+            <div class="unit">
+              <span>RM</span>
+
+              <input
+                type="number"
+                class="fc-amount"
+                id="fund-amount-1"
+                min="0"
+                step="0.01"
+                value="0"
+              >
+            </div>
+          </div>
+
+          <a
+            class="fc-factsheet"
+            id="fund-factsheet-1"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-disabled="true"
+          >
+            View Official Fund Page
+          </a>
+
+        </div>
+
+      </article>
+
+
+      <!-- FUND 3 -->
+      <article class="fund-card" data-slot="2">
+
+        <div class="fund-slot-title">Fund 3</div>
+
+        <label class="field" for="fund-select-2">
+          Select Fund
+        </label>
+
+        <select class="fund-select" id="fund-select-2">
+          <option value="">Select a Fund</option>
+        </select>
+
+        <div class="fund-details hidden" id="fund-details-2">
+
+          <div class="fc-name"></div>
+
+          <div class="fc-house"></div>
+
+          <div class="kv">
+            <span>Equity Reference</span>
+            <b class="fc-equity">—</b>
+          </div>
+
+          <div class="kv">
+            <span>5Y Annualized Return</span>
+            <b class="fc-5y">—</b>
+          </div>
+
+          <div class="kv">
+            <span>Min. Initial Investment</span>
+            <b class="fc-min-initial">—</b>
+          </div>
+
+          <div class="kv">
+            <span>Min. RSP Investment</span>
+            <b class="fc-min-rsp">—</b>
+          </div>
+
+          <div>
+            <label
+              class="field fc-amount-label"
+              for="fund-amount-2"
+            >
+              Monthly RSP
+            </label>
+
+            <div class="unit">
+              <span>RM</span>
+
+              <input
+                type="number"
+                class="fc-amount"
+                id="fund-amount-2"
+                min="0"
+                step="0.01"
+                value="0"
+              >
+            </div>
+          </div>
+
+          <a
+            class="fc-factsheet"
+            id="fund-factsheet-2"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-disabled="true"
+          >
+            View Official Fund Page
+          </a>
+
+        </div>
+
+      </article>
+
+    </div>
+
+    <p class="preview-note">
+      Select up to three funds. Each fund can only be selected once.
+    </p>
+
+  </section>
+
+
+  <!-- 5. PORTFOLIO ALLOCATION -->
+  <section class="step" id="sec-portfolio-allocation">
+
+    <h2>Portfolio Allocation</h2>
+
+    <div class="card">
+
+      <div class="tbl">
+        <table>
+
+          <thead>
+            <tr>
+              <th>Fund</th>
+              <th id="pa-amount-label">Monthly RSP</th>
+              <th>Portfolio %</th>
+              <th>Equity Exposure</th>
+              <th id="pa-sales-label">Monthly Sales Cost</th>
+              <th>Exact Investment Amount</th>
+            </tr>
+          </thead>
+
+          <tbody id="pa-rows">
+            <tr class="is-placeholder">
+              <td colspan="6">
+                Select funds and enter amounts above.
+              </td>
+            </tr>
+          </tbody>
+
+          <tfoot>
+            <tr>
+              <td>Total</td>
+              <td id="pa-rsp-total">RM 0</td>
+              <td id="pa-percent-total">—</td>
+              <td>—</td>
+              <td id="pa-sales-total">RM 0</td>
+              <td id="pa-exact-total">RM 0</td>
+            </tr>
+          </tfoot>
+
+        </table>
+      </div>
+
+      <div class="grid g2" style="margin-top:12px">
+
+        <div class="kpi">
+          <div class="l">Investment Period</div>
+          <div class="v" id="pa-period">5 years</div>
+        </div>
+
+        <div class="kpi only-rsp">
+          <div class="l">Total Contribution</div>
+          <div class="v" id="pa-total-contribution">RM 0</div>
+          <div class="s">Monthly RSP × 12 × Years</div>
+        </div>
+
+        <div class="kpi only-lump">
+          <div class="l">Total Investment Amount</div>
+          <div class="v" id="pa-lump-total">RM 0</div>
+          <div class="s">Before Sales Charge and SST</div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- 6. SALES CHARGE -->
+  <section class="step only-lump" id="sec-sales-charge">
+
+    <h2>Sales Charge</h2>
+
+    <div class="card">
+
+      <div class="chips" id="sales-charge-group">
+
+        <label class="chip">
+          <input
+            type="radio"
+            name="sales-charge"
+            id="sc-default"
+            value="default"
+            checked
+          >
+          <span>Use Fund Default</span>
+        </label>
+
+        <label class="chip">
+          <input
+            type="radio"
+            name="sales-charge"
+            id="sc-custom"
+            value="custom"
+          >
+          <span>Custom Sales Charge</span>
+        </label>
+
+      </div>
+
+      <div class="custom-charge" id="custom-charge-box">
+
+        <label class="field" for="custom-charge-pct">
+          Custom Sales Charge
+        </label>
+
+        <div class="unit">
+          <input
+            type="number"
+            id="custom-charge-pct"
+            min="0"
+            max="10"
+            step="0.01"
+          >
+          <span>%</span>
+        </div>
+
+      </div>
+
+      <p class="hint">
+        SST 8% is charged on the Sales Charge only, not on the whole investment amount.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- 7. PORTFOLIO SUMMARY -->
+  <section class="step" id="sec-summary">
+
+    <h2>Portfolio Summary</h2>
+
+    <div class="grid g3">
+
+      <div class="kpi">
+        <div class="l" id="sum-total-label">Total Monthly Investment</div>
+        <div class="v" id="sum-total">RM 0</div>
+        <div class="s" id="sum-total-note">-</div>
+      </div>
+
+      <div class="kpi">
+        <div class="l">Portfolio Equity Exposure</div>
+        <div class="v" id="sum-equity">-</div>
+        <div class="s">
+          Approximate equity exposure based on the Equity Reference of selected funds.
+        </div>
+      </div>
+
+      <div class="kpi">
+        <div class="l">Target Range</div>
+        <div class="v" id="sum-target">50% – 60%</div>
+        <span class="badge" id="sum-status">Status</span>
+      </div>
+
+    </div>
+
+    <div class="grid g3" style="margin-top:14px">
+
+      <div class="kpi">
+        <div class="l">Sales Charge</div>
+        <div class="v" id="cost-sales">RM 0</div>
+      </div>
+
+      <div class="kpi">
+        <div class="l">SST (8% of Sales Charge)</div>
+        <div class="v" id="cost-sst">RM 0</div>
+      </div>
+
+      <div class="kpi">
+        <div class="l">Amount Invested</div>
+        <div class="v" id="cost-total">RM 0</div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- 8. HISTORICAL PERFORMANCE REFERENCE -->
+  <section class="step" id="sec-historical">
+
+    <h2>Historical Performance Reference</h2>
+
+    <div class="card">
+
+      <div class="tbl">
+        <table>
+
+          <thead>
+            <tr>
+              <th>Fund</th>
+              <th>YTD</th>
+              <th>1Y</th>
+              <th>3Y</th>
+              <th>5Y</th>
+              <th>Data as at</th>
+              <th>Official Source</th>
+            </tr>
+          </thead>
+
+          <tbody id="hist-rows">
+            <tr class="is-placeholder">
+              <td colspan="7">
+                Select funds to display historical performance.
+              </td>
+            </tr>
+          </tbody>
+
+        </table>
+      </div>
+
+      <div class="note-box">
+        仅供历史数据参考，不构成未来表现的预测或保证。
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- 9. ESTIMATED VALUE: SCENARIOS + HISTORICAL + FD -->
+  <section class="step" id="sec-estimate">
+
+    <h2 id="estimate-title">Estimated 5-Year Value vs FD</h2>
+
+    <div class="card">
+
+      <span class="field-label">
+        Scenario Assumptions (set by Advisor, % p.a., after fund fees)
+      </span>
+
+      <div class="grid g3">
+
+        <div class="kpi">
+          <div class="l"><b>Bear</b></div>
+          <div class="grid g2" style="margin-top:8px">
+            <div>
+              <label class="field" for="sc-bear-eq">Equity</label>
+              <div class="unit">
+                <input type="number" id="sc-bear-eq" step="0.1" value="-3">
+                <span>%</span>
+              </div>
+            </div>
+            <div>
+              <label class="field" for="sc-bear-fi">Fixed Income</label>
+              <div class="unit">
+                <input type="number" id="sc-bear-fi" step="0.1" value="2">
+                <span>%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi">
+          <div class="l"><b>Base</b></div>
+          <div class="grid g2" style="margin-top:8px">
+            <div>
+              <label class="field" for="sc-base-eq">Equity</label>
+              <div class="unit">
+                <input type="number" id="sc-base-eq" step="0.1" value="6">
+                <span>%</span>
+              </div>
+            </div>
+            <div>
+              <label class="field" for="sc-base-fi">Fixed Income</label>
+              <div class="unit">
+                <input type="number" id="sc-base-fi" step="0.1" value="3.5">
+                <span>%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi">
+          <div class="l"><b>Bull</b></div>
+          <div class="grid g2" style="margin-top:8px">
+            <div>
+              <label class="field" for="sc-bull-eq">Equity</label>
+              <div class="unit">
+                <input type="number" id="sc-bull-eq" step="0.1" value="10">
+                <span>%</span>
+              </div>
+            </div>
+            <div>
+              <label class="field" for="sc-bull-fi">Fixed Income</label>
+              <div class="unit">
+                <input type="number" id="sc-bull-fi" step="0.1" value="4.5">
+                <span>%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="hint">
+        每只基金的情景回报 = Equity Reference × 股票回报 + (1 − Equity Reference) × 固定收益回报。
+      </p>
+
+      <div class="grid g2" style="margin-top:16px">
+
+        <div>
+          <label class="field" for="fd-rate">
+            FD Reference Rate
+          </label>
+
+          <div class="unit">
+            <input
+              type="number"
+              id="fd-rate"
+              min="0"
+              max="20"
+              step="0.01"
+              value="3"
+            >
+            <span>% p.a.</span>
+          </div>
+        </div>
+
+        <div class="note-box">
+          所有基金估算已先扣除 Sales Charge + SST，再按各基金自己的回报计算。
+          定存没有销售费，以全额计算，仅用于比较。
+        </div>
+
+      </div>
+
+      <div class="tbl" style="margin-top:14px">
+
+        <table>
+          <thead>
+            <tr>
+              <th>Reference</th>
+              <th>Return p.a.</th>
+              <th>Total Paid</th>
+              <th id="estimate-value-header">Estimated 5-Year Value</th>
+              <th>Gain / Loss</th>
+              <th>Net Return p.a.</th>
+            </tr>
+          </thead>
+
+          <tbody id="estimate-rows">
+            <tr class="is-placeholder">
+              <td colspan="6">
+                Select funds and enter amounts above.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+      <div class="alert warn hidden" id="estimate-note">
+        过去5年的历史回报高于牛市情景假设：近期表现偏强，不宜直接当作未来预期。
+      </div>
+
+      <div class="alert warn hidden" id="estimate-warning">
+        A complete 5Y historical reference is required for all selected funds before the historical row can be calculated.
+      </div>
+
+      <div class="note-box">
+        ＊仅供说明用途。Return p.a. 为各基金按投入金额加权的假设回报；Net Return p.a. 以客户实际支付金额计算，已反映 Sales Charge + SST 的影响。
+        熊市／基准／牛市为顾问设定的情景假设，历史参考采用所选基金的5年年化表现。以上均非对未来收益的预测、推算或保证。
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- 10. ADVISOR REMARKS -->
+  <section class="step" id="sec-remarks">
+
+    <h2>Advisor Remarks</h2>
+
+    <div class="card">
+
+      <label class="field" for="advisor-remarks">
+        Notes for this illustration only
+      </label>
+
+      <textarea
+        id="advisor-remarks"
+        placeholder="e.g. Client prefers gradual investment approach."
+      ></textarea>
+
+      <p class="hint">
+        Temporary. Not saved to fund_database.json, GitHub or any client database.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- 11. DISCLAIMER -->
+  <section class="step plain disclaimer" id="sec-disclaimer">
+
+    <h2>Disclaimer</h2>
+
+    <div class="card">
+      <ul>
+        <li>This illustration is prepared for discussion purposes only.</li>
+        <li>Historical performance does not represent future results.</li>
+        <li>Investment involves risk, including possible loss of principal.</li>
+        <li>Suitability assessment should be conducted before making investment decisions.</li>
+      </ul>
+    </div>
+
+  </section>
+
 </div>
-<div class="card" style="margin-top:14px"><div id="eqText">-</div></div>
-<div class="empty" id="emptyMsg">Please enter a monthly RSP amount.</div>
 
-<h2>Presets</h2>
-<div class="presets">
-  <button id="p1" type="button">Balanced Growth (100 / 100 / 100)</button>
-  <button id="p2" type="button">Growth Tilt (150 / 150 / 0)</button>
-  <button id="p3" type="button">Reset</button>
-</div>
+<script src="app.js" defer></script>
 
-<h2>Fund Input</h2>
-<div class="grid g3" id="funds"></div>
-
-<h2>Portfolio Allocation</h2>
-<div class="card tbl">
-<table>
-  <thead><tr><th>Fund</th><th>Monthly RSP</th><th>Portfolio %</th><th>Equity Ref.</th><th>Effective Sales Cost</th><th>Monthly Sales Cost</th></tr></thead>
-  <tbody id="allocBody"></tbody>
-  <tfoot id="allocFoot"></tfoot>
-</table>
-</div>
-
-<h2>Estimated 5-Year Value</h2>
-<div class="card tbl">
-<table>
-  <thead><tr><th>Fund</th><th>Historical 5Y CAGR</th><th>Total Paid In</th><th>Sales Cost + SST</th><th>Net Invested</th><th>Estimated Value</th></tr></thead>
-  <tbody id="valBody"></tbody>
-  <tfoot id="valFoot"></tfoot>
-</table>
-</div>
-<div class="callout"><b>说明：</b>以上估值采用各基金过去5年年化回报率（5Y CAGR）作为历史参考，并以每月定投及复利方式进行模拟。实际未来回报可能明显高于或低于此估算，历史表现不代表未来表现。</div>
-<p class="note">本模拟已将每月 RSP 的 Sales Charge + SST 先扣除后再进行投资计算。不再额外扣除 Fund Management Fee，因为基金公布的 NAV / 历史回报通常已反映基金内部费用。</p>
-<p class="note">Fund distributions are assumed to remain within the original fund for this planning illustration. Cross-fund redirection may involve additional sales charges and SST.</p>
-
-<h2>Important Note</h2>
-<div class="card final">
-  <ul>
-    <li>本工具仅用于投资组合规划及情景模拟，不构成投资建议。</li>
-    <li>Historical 5Y CAGR 仅作为历史参考，并不代表未来回报。</li>
-    <li>Next-G Connectivity 属于高波动成长型基金，其历史表现波动明显高于另外两只基金。</li>
-    <li>实际投资结果会受到市场表现、投资时点、汇率、费用、基金分派及其他因素影响。</li>
-  </ul>
-  <div class="callout"><b>Planning Principle:</b> 固定 RSP，定期检视；如未来需要降低风险，可优先通过调整未来 RSP 配置，而不是频繁卖出及转换现有基金。</div>
-</div>
-
-</div>
-
-<script>
-(function(){
-  var SST = 0.08, MONTHS = 60, MIN_RSP = 100, TGT_LO = 50, TGT_HI = 60;
-  var funds = [
-    {id:"f1", name:"Principal Islamic Lifetime Balanced Fund – Class MYR", role:"Core Growth", eq:50, cagr:5.77, charge:5.0, choices:[5.0,6.5], rsp:100},
-    {id:"f2", name:"Principal Next-G Connectivity Fund – Class MYR-Hedged", role:"Growth Satellite", eq:95, cagr:11.81, charge:5.0, choices:null, rsp:100},
-    {id:"f3", name:"RHB GoldenLife Today", role:"Defensive Stabilizer", eq:20, cagr:4.00, charge:0.75, choices:null, rsp:100}
-  ];
-
-  function rm(n){ if(!isFinite(n)) n=0; return "RM " + n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); }
-  function pct(n,d){ if(!isFinite(n)) n=0; return n.toFixed(d==null?2:d)+"%"; }
-  function effCost(f){ return f.charge/100*(1+SST); }
-  function el(id){ return document.getElementById(id); }
-
-  // build cards
-  var box = el("funds");
-  funds.forEach(function(f,i){
-    var d = document.createElement("div");
-    d.className = "card fund";
-    var chargeHtml = f.choices
-      ? '<label for="c'+i+'">Sales Charge</label><select id="c'+i+'">'+f.choices.map(function(c){return '<option value="'+c+'"'+(c===f.charge?' selected':'')+'>'+c.toFixed(1)+'%</option>';}).join("")+'</select>'
-      : '<div class="row"><span>Sales Charge</span><b>'+f.charge.toFixed(2)+'%</b></div>';
-    d.innerHTML =
-      '<h3>'+f.name+'</h3><span class="role">'+f.role+'</span>'+
-      '<label for="r'+i+'">Monthly RSP (RM)</label>'+
-      '<input type="number" id="r'+i+'" min="0" step="10" inputmode="decimal" value="'+f.rsp+'">'+
-      '<div class="msg" id="m'+i+'"></div>'+
-      chargeHtml+
-      '<div class="row"><span>SST</span><b>另加 8% SST</b></div>'+
-      '<div class="row"><span>Effective Sales Cost</span><b id="e'+i+'">-</b></div>'+
-      '<div class="row"><span>Equity Reference</span><b>'+f.eq+'%</b></div>'+
-      '<div class="row"><span>Historical 5Y CAGR</span><b>'+f.cagr.toFixed(2)+'%</b></div>'+
-      (i===1?'<div class="note">高波动 Growth Satellite，11.81% 是历史数字，不是未来保证收益。</div>':'');
-    box.appendChild(d);
-    el("r"+i).addEventListener("input", function(){
-      var v = parseFloat(this.value); f.rsp = (isFinite(v) && v>0) ? v : 0; update();
-    });
-    if(f.choices) el("c"+i).addEventListener("change", function(){ f.charge = parseFloat(this.value); update(); });
-  });
-
-  function setRsp(a){ a.forEach(function(v,i){ funds[i].rsp=v; el("r"+i).value=v; }); update(); }
-  el("p1").onclick = function(){ setRsp([100,100,100]); };
-  el("p2").onclick = function(){ setRsp([150,150,0]); };
-  el("p3").onclick = function(){ setRsp([100,100,100]); };
-
-  function simulate(f){
-    var net = f.rsp*(1-effCost(f));
-    var mr = Math.pow(1+f.cagr/100, 1/12)-1;
-    var bal = 0;
-    for(var m=0;m<MONTHS;m++){ bal = bal*(1+mr)+net; }
-    return bal;
-  }
-
-  function update(){
-    var total = funds.reduce(function(s,f){return s+f.rsp;},0);
-    var cost = 0, eqSum = 0, paid = 0, val = 0, net = 0;
-    funds.forEach(function(f,i){
-      el("e"+i).textContent = pct(effCost(f)*100);
-      el("m"+i).textContent = (f.rsp>0 && f.rsp<MIN_RSP) ? "每只基金的 RSP 最低建议为 RM100。" : "";
-      cost += f.rsp*effCost(f); eqSum += f.rsp*f.eq;
-    });
-    el("emptyMsg").style.display = total>0 ? "none" : "block";
-
-    var eq = total>0 ? eqSum/total : 0;
-    el("kMonthly").textContent = rm(total);
-    el("kPrincipal").textContent = rm(total*MONTHS);
-    el("kPrincipalS").textContent = rm(total)+" × "+MONTHS;
-    el("kCost").textContent = rm(cost*MONTHS);
-    el("kCostS").textContent = rm(cost)+" / month × "+MONTHS;
-    el("kEq").textContent = total>0 ? pct(eq,1) : "-";
-    el("eqDot").style.left = Math.max(0,Math.min(100,eq))+"%";
-
-    var b = el("eqBadge"), t = el("eqText");
-    if(total<=0){ b.textContent="-"; b.className="badge"; t.textContent="Please enter a monthly RSP amount."; }
-    else if(eq<TGT_LO){ b.textContent="Below Target"; b.className="badge b-warn"; t.innerHTML="<b>Below Target</b>　当前组合的股票资产比例低于目标范围。"; }
-    else if(eq>TGT_HI){ b.textContent="Above Target"; b.className="badge b-bad"; t.innerHTML="<b>Above Target</b>　当前组合的股票资产比例高于目标范围。"; }
-    else { b.textContent="Within Target"; b.className="badge b-ok"; t.innerHTML="<b>Within Target</b>　当前组合的股票资产比例处于目标范围内。"; }
-
-    var ab="", vb="";
-    funds.forEach(function(f){
-      var share = total>0 ? f.rsp/total*100 : 0;
-      ab += "<tr><td>"+f.name+"</td><td>"+rm(f.rsp)+"</td><td>"+pct(share)+"</td><td>"+f.eq+"%</td><td>"+pct(effCost(f)*100)+"</td><td>"+rm(f.rsp*effCost(f))+"</td></tr>";
-      var fp = f.rsp*MONTHS, fc = f.rsp*effCost(f)*MONTHS, fv = f.rsp>0 ? simulate(f) : 0;
-      paid += fp; net += fp-fc; val += fv;
-      vb += "<tr><td>"+f.name+"</td><td>"+pct(f.cagr)+"</td><td>"+rm(fp)+"</td><td>"+rm(fc)+"</td><td>"+rm(fp-fc)+"</td><td>"+rm(fv)+"</td></tr>";
-    });
-    el("allocBody").innerHTML = ab;
-    el("allocFoot").innerHTML = "<tr><td>Total</td><td>"+rm(total)+"</td><td>"+(total>0?"100.00%":"0.00%")+"</td><td>"+(total>0?pct(eq,1):"-")+"</td><td>"+(total>0?pct(cost/total*100):"-")+"</td><td>"+rm(cost)+"</td></tr>";
-    el("valBody").innerHTML = vb;
-    el("valFoot").innerHTML = "<tr><td>Total Estimated Portfolio Value</td><td></td><td>"+rm(paid)+"</td><td>"+rm(cost*MONTHS)+"</td><td>"+rm(net)+"</td><td>"+rm(val)+"</td></tr>";
-
-    var s1 = funds[0].rsp===100&&funds[1].rsp===100&&funds[2].rsp===100;
-    var s2 = funds[0].rsp===150&&funds[1].rsp===150&&funds[2].rsp===0;
-    el("p1").className = s1?"on":""; el("p2").className = s2?"on":"";
-  }
-  update();
-})();
-</script>
 </body>
 </html>
-<!-- rebuild -->
